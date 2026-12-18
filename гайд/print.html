@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Reels с ИИ: гайд по 13 скиллам</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--bg:#FBF6EE;--dot:#E4D3C0;--flag:#F6ECD6;--marker:#F6E3A8;--sand:#D9B9A3;--ink:#4A2E25;--soft:#7A5F52;--font:"Manrope",system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font-family:var(--font);color:var(--ink);font-size:11.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--bg);page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.top{background:var(--ink);color:#FBF6EE;padding:14mm 16mm 9mm}
+.eyebrow{font-family:var(--mono);font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--sand)}
+.top h1{max-width:128mm;font-size:23pt;line-height:1.12;margin:4mm 0 2mm;font-weight:800}
+.top h1 mark{background:none;color:var(--marker)}
+.top .sub{color:var(--sand);font-size:11pt;margin:0}
+.big{position:absolute;right:16mm;top:12mm;text-align:right}
+.big b{display:block;font-size:54pt;line-height:1;color:var(--marker);font-weight:800}
+.big span{font-family:var(--mono);font-size:8.5pt;letter-spacing:.12em;color:var(--sand)}
+.body{padding:6mm 16mm 0;flex:1;display:flex;flex-direction:column;gap:3.5mm}
+.pill{display:inline-block;background:var(--flag);border:1px solid var(--sand);font-weight:700;font-size:8.5pt;letter-spacing:.05em;text-transform:uppercase;padding:1mm 4mm;border-radius:1.4mm 4mm 4mm 1.4mm;margin-bottom:2mm}
+h2{font-size:15pt;line-height:1.2;margin:0 0 2mm;font-weight:800}
+h3{font-size:11.5pt;margin:3mm 0 1mm;font-weight:700}
+p{margin:0 0 2mm}
+.soft{color:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-top:1mm}
+.sk{background:#fff;border:1px solid var(--dot);border-left:1.6mm solid var(--sand);border-radius:2mm;padding:1.6mm 3mm}
+.sk b{font-family:var(--mono);font-size:9.5pt;background:var(--marker);padding:0 1.5mm;border-radius:1mm}
+.sk p{margin:1mm 0 0;font-size:9pt;color:var(--soft);line-height:1.35}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.code{background:var(--ink);color:#FBF6EE;border-radius:3mm;padding:3.5mm 4mm;font-family:var(--mono);font-size:9pt;line-height:1.5;margin:2mm 0 3mm;white-space:pre-wrap;overflow-wrap:anywhere}
+.code i{display:block;font-style:normal;font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:1.2mm}
+.note{background:var(--flag);border-radius:3mm;padding:2.6mm 3.4mm;font-size:10pt;line-height:1.42;margin-bottom:2.4mm}
+.note b{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.steps{list-style:none;margin:2mm 0 0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:2.4mm}
+.steps li{counter-increment:s;display:flex;gap:3mm}
+.steps li::before{content:counter(s);flex:none;width:6.4mm;height:6.4mm;border-radius:50%;background:var(--marker);font-weight:800;font-size:9.5pt;display:flex;align-items:center;justify-content:center}
+.steps small{display:block;color:var(--soft);font-size:10pt;line-height:1.4}
+.foot{padding:4mm 16mm;font-family:var(--mono);font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-top:1px solid var(--dot);margin:0 16mm 8mm;display:flex;justify-content:space-between}
+.cta{background:var(--ink);color:#FBF6EE;border-radius:4mm;padding:5mm 6mm}
+.cta h2{color:#FBF6EE;margin-bottom:1.6mm}
+.cta ul{margin:1mm 0 3mm;padding-left:5mm;font-size:10.5pt}
+.btn{display:block;text-align:center;background:var(--marker);color:var(--ink);font-weight:800;font-size:12pt;text-decoration:none;padding:3.4mm;border-radius:10mm}
+.cta .soft{color:var(--sand)}
+a{color:inherit}
+</style>
+</head>
+<body>
+
+<!-- Страница 1 -->
+<div class="page">
+  <div class="top">
+    <div class="eyebrow">Instagram / Claude</div>
+    <h1>Claude ведёт <mark>Instagram</mark>: гайд по набору скиллов</h1>
+    <p class="sub">Бесплатный набор команд для Claude: идеи рилсов, оценка хука, подписи и черновики ответов.</p>
+    <div class="big"><b>13</b><span>СКИЛЛОВ</span></div>
+  </div>
+  <div class="body">
+    <div>
+      <span class="pill">01 · Что это</span>
+      <h2>13 готовых команд, у каждой своя задача</h2>
+      <p class="soft">Бесплатно, лицензия MIT. Ключи, регистрация и подключение Instagram для работы скиллов не нужны: они пишут тексты, а публикуете вы.</p>
+    </div>
+    <div class="grid">
+      <div class="sk"><b>/ig-reel</b><p>Идея в рилс: 3 хука из 26 формул с оценкой, сценарий, текст на экране, тайминг.</p></div>
+      <div class="sk"><b>/ig-viral</b><p>Разбирает рилсы, которые набирают в вашей нише, и объясняет, почему.</p></div>
+      <div class="sk"><b>/ig-caption</b><p>Пишет подпись и показывает, что видно в ленте до «ещё».</p></div>
+      <div class="sk"><b>/ig-carousel</b><p>Карусель: обложка, текст слайдов, картинки 1080×1350.</p></div>
+      <div class="sk"><b>/ig-story</b><p>Сторис на день и переход в директ.</p></div>
+      <div class="sk"><b>/ig-profile</b><p>Оценивает профиль из 100 и переписывает шапку.</p></div>
+      <div class="sk"><b>/ig-plan</b><p>План на неделю: что, когда и под чьими постами комментировать.</p></div>
+      <div class="sk"><b>/ig-human</b><p>Убирает «ИИ-штампы», чтобы текст звучал по-человечески.</p></div>
+      <div class="sk"><b>/ig-comment</b><p>Комментарии под чужими постами без «🔥🔥🔥».</p></div>
+      <div class="sk"><b>/ig-reply</b><p>Черновики ответов под вашими постами, по типам.</p></div>
+      <div class="sk"><b>/ig-dm</b><p>Директ: выдача по ключевому слову, первое сообщение, дожим.</p></div>
+      <div class="sk"><b>/ig-repurpose</b><p>Из одного видео или подкаста делает неделю контента.</p></div>
+      <div class="sk"><b>/ig-audit</b><p>Разбор опубликованных постов: что сработало лучше всего.</p></div>
+    </div>
+    <div class="note"><b>Публикуете вы.</b> Набор не входит в ваш аккаунт и ничего не публикует сам. Так задумано: автопубликация и автокомментарии нарушают правила Instagram.</div>
+  </div>
+  <div class="foot"><span>13 скиллов / практический гайд</span><span>1 / 3</span></div>
+</div>
+
+<!-- Страница 2 -->
+<div class="page">
+  <div class="top">
+    <div class="eyebrow">Instagram / Claude · 02 / Установка</div>
+    <h1>Установи. <mark>Настрой голос.</mark></h1>
+  </div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <span class="pill">02 · Установка за минуту</span>
+        <ol class="steps">
+          <li><div><b>Откройте Claude Code</b><small>Новый чат в любой папке.</small></div></li>
+          <li><div><b>Вставьте ссылку и просьбу одним сообщением</b><small>Claude скачает набор и положит команды на место.</small></div></li>
+          <li><div><b>Проверьте, что команды появились</b><small>Введите /ig. Если Claude предлагает команды из списка, всё готово.</small></div></li>
+        </ol>
+        <h3>Если нет Claude Code</h3>
+        <p class="soft" style="font-size:10pt">Откройте любой файл SKILL.md из папки skills репозитория, скопируйте целиком и вставьте в начало нового чата. Команда заработает как режим этого чата. Встроенные скрипты оценки не запустятся, остальное работает.</p>
+      </div>
+      <div>
+        <span class="pill">03 · Голос</span>
+        <h3 style="margin-top:0">Расскажите Claude, как вы говорите</h3>
+        <p class="soft" style="font-size:10pt">Тексты нужно произносить вслух, поэтому они должны звучать как вы. Все команды читают один общий файл с описанием вашего голоса. Потратьте на него десять минут один раз.</p>
+        <h3>Самый простой способ</h3>
+        <p style="font-size:10pt">Пришлите Claude три своих рилса или подписи, в которых вы звучите как вы.</p>
+        <div class="code"><i>Скопируйте и вставьте</i>Вот три моих рилса. Составь по ним файл voice.md: как я говорю, какие слова использую, какие никогда не скажу, для кого говорю.
+[вставьте три текста]</div>
+      </div>
+    </div>
+    <div class="code"><i>Скопируйте и вставьте в Claude Code</i>https://github.com/Jakeschincariol/instagram-agent-skill
+
+Установи этот скилл и проверь, что команда /ig-reel работает.</div>
+    <div class="note"><b>Зачем это нужно.</b> Сценарий чужим голосом трудно произнести, его приходится переписывать. Настройте голос один раз, и все команды пишут в вашей манере.</div>
+    <div class="note"><b>Подключение Instagram — по желанию.</b> Для 13 скиллов оно не нужно. Если подключить Instagram к Claude отдельно, он сможет читать директ и комментарии вашего аккаунта и готовить ответы, а отправляете вы после проверки.</div>
+  </div>
+  <div class="foot"><span>13 скиллов / практический гайд</span><span>2 / 3</span></div>
+</div>
+
+<!-- Страница 3 -->
+<div class="page">
+  <div class="top">
+    <div class="eyebrow">Instagram / Claude · 03 / Создание</div>
+    <h1>Твой первый <mark>рилс</mark></h1>
+  </div>
+  <div class="body">
+    <div class="cols">
+      <div>
+        <span class="pill">04 · Начните с /ig-reel</span>
+        <ol class="steps">
+          <li><div><b>Введите команду и свою идею.</b><small>Опишите её так, как рассказали бы подруге, без структуры. Лучше всего работает конкретный случай: что произошло, с кем и чем закончилось.</small></div></li>
+          <li><div><b>Выберите один из трёх хуков.</b><small>Если лучший ниже 50 из 100, ищите другой, а не правьте этот.</small></div></li>
+          <li><div><b>Получите сценарий по секундам.</b><small>Текст для озвучки, текст на экране и тайминг. Рабочая длина 15–45 секунд.</small></div></li>
+          <li><div><b>Допишите подпись и проверьте на «ИИ-штампы».</b><small>«Теперь /ig-caption для этого рилса», затем «Прогони через /ig-human».</small></div></li>
+        </ol>
+        <div class="code"><i>Пример запроса</i>/ig-reel хочу рилс про то, как я неделю монтировала одно видео, а потом сделала то же самое за вечер с Claude.</div>
+      </div>
+      <div>
+        <span class="pill">05 · Важно знать</span>
+        <div class="note"><b>Помогает писать, но не выбирает победителя.</b> Оценка хука отсеивает слабые варианты, но не скажет, какой из двух хороших сработает лучше.</div>
+        <div class="note"><b>Примеры и словари на английском.</b> Claude пишет по-русски, но встроенные проверки на русском работают менее точно. Проверяйте на своих текстах.</div>
+        <div class="note"><b>Проект новый.</b> Версия 1.0.0, сентябрь 2026, один автор. Если набор расходится с правилами Instagram, прав Instagram.</div>
+        <div class="note"><b>Исследование рилсов делаете вы.</b> /ig-viral сам данные не собирает: вы показываете аккаунты из своего браузера или присылаете данные.</div>
+      </div>
+    </div>
+    <div class="cta">
+      <h2>Хочешь собрать всё это под себя, по шагам?</h2>
+      <p class="soft" style="font-size:10pt;margin-bottom:1mm">Я собрала всё это у себя в обучении «Как создать Reels с ИИ»:</p>
+      <ul>
+        <li>сценарист: сценарии и хуки для рилсов</li>
+        <li>монтажёр: монтаж рилсов с помощью Claude</li>
+        <li>аналитик: разбор аккаунта и конкурентов</li>
+        <li>подключение Instagram к Claude</li>
+      </ul>
+      <a class="btn" href="https://t.me/reelstansholpan_bot">Открыть ReelsBot в Telegram →</a>
+    </div>
+    <p class="soft" style="font-size:8.5pt;margin:0">Набор скиллов: Instagram Agent Skill, автор Jake Schincariol, лицензия MIT. github.com/Jakeschincariol/instagram-agent-skill</p>
+  </div>
+  <div class="foot"><span>13 скиллов / практический гайд</span><span>3 / 3</span></div>
+</div>
+
+</body>
+</html>
