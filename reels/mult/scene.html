@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-cyrillic-600-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2);unicode-range:U+0000-03FF,U+2000-2BFF}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2);unicode-range:U+0000-03FF,U+2000-2BFF}
+@font-face{font-family:C;src:url(fonts/cormorant-garamond-cyrillic-600-italic.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:C;src:url(fonts/cormorant-garamond-latin-600-italic.woff2);unicode-range:U+0000-03FF,U+2000-2BFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:M;font-weight:800;color:#3d0a1c;
+background:#faf6f3 linear-gradient(#eadfda 2px,transparent 2px) 0 0/60px 60px}
+body::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#eadfda 2px,transparent 2px) 0 0/60px 60px}
+div,svg{position:absolute}
+#title{top:250px;left:60px;right:60px;text-align:center;font-size:62px;line-height:1.18}
+#title i{font:italic 600 92px/1 C;color:#c24b73;display:block}
+#mon{left:100px;top:500px;width:880px;height:560px;background:#3d0a1c;border-radius:34px;padding:18px;box-shadow:0 30px 60px #7a103233}
+#screen{left:18px;top:18px;right:18px;bottom:18px;background:#fff;border-radius:20px;overflow:hidden}
+#stand{left:485px;top:1060px;width:110px;height:130px;background:#5a1a30}
+#foot{left:380px;top:1175px;width:320px;height:30px;border-radius:15px;background:#3d0a1c}
+#desk{left:0;top:1520px;width:1080px;height:400px;background:linear-gradient(#e7c3c8,#d9a9b1);border-top:14px solid #c9909b}
+.card{width:230px;height:260px;top:125px;background:#fff;border:5px solid #7a1032;border-radius:30px;text-align:center;font-size:30px;box-shadow:0 14px 30px #7a103222}
+.card b{display:block;font-size:100px;line-height:175px}
+.ok{right:-24px;top:-24px;width:70px;height:70px;border-radius:50%;background:#2f9e62;color:#fff;font-size:42px;line-height:70px}
+.row{left:70px;right:70px;height:66px;border-bottom:2px solid #f0dfe3;font:italic 600 54px/66px C;color:#7a1032}
+.row span{position:absolute;right:0;font:600 30px/66px M;color:#c24b73}
+.big{left:0;right:0;text-align:center}
+.btn{width:250px;height:100px;top:340px;border-radius:50px;font-size:44px;line-height:100px;text-align:center}
+#bubble{left:560px;top:1250px;width:460px;min-height:150px;padding:34px 30px;background:#7a1032;color:#fff;border-radius:40px;font-size:46px;line-height:1.22;text-align:center;transform-origin:0 70%}
+#bubble::before{content:"";position:absolute;left:-30px;top:60px;border:24px solid transparent;border-right:36px solid #7a1032;border-left:0}
+#bubble em{font-style:normal;color:#ffb7cc}
+#kb{left:590px;top:1555px}
+#me{left:40px;top:1145px}
+</style>
+<div id="title"></div><div id="stand"></div><div id="foot"></div><div id="mon"><div id="screen"></div></div>
+<svg id="me" width="500" height="470" viewBox="0 0 500 470">
+ <g id="head0">
+  <path d="M250 22C130 22 92 105 104 190c6 45-30 62-20 100 8 34 46 24 52 52h228c6-28 44-18 52-52 10-38-26-55-20-100C408 105 370 22 250 22z" fill="#8a4a2f"/>
+ </g>
+ <path d="M80 470c0-110 70-150 170-150s170 40 170 150z" fill="#7a1032"/>
+ <rect x="218" y="270" width="64" height="70" rx="26" fill="#e9b191"/>
+ <g id="head">
+  <ellipse cx="250" cy="188" rx="112" ry="125" fill="#f4c3a3"/>
+  <path d="M134 190C120 90 185 45 262 50c78 4 122 55 106 145-22-20-38-52-42-85-35 45-105 72-192 80z" fill="#9c5636"/>
+  <g stroke="#5a2a1a" stroke-width="7" fill="none" stroke-linecap="round"><path id="bl" d="M182 162q24-13 46-2"/><path id="br" d="M272 160q22-11 46 2"/></g>
+  <g id="eyes" fill="#3d1c12"><ellipse cx="205" cy="197" rx="12" ry="15"/><ellipse cx="295" cy="197" rx="12" ry="15"/></g>
+  <g stroke="#d7557f" stroke-width="7" fill="none"><circle cx="205" cy="198" r="37"/><circle cx="295" cy="198" r="37"/><path d="M242 193q8-9 16 0M168 192l-28-8M332 192l28-8"/></g>
+  <g fill="#f08a9b" opacity=".45"><circle cx="178" cy="247" r="17"/><circle cx="322" cy="247" r="17"/></g>
+  <path id="mouth" fill="#a3293f"/>
+ </g>
+ <g id="arm"><path d="M385 405Q455 385 462 300" stroke="#7a1032" stroke-width="52" fill="none" stroke-linecap="round"/><circle cx="463" cy="282" r="31" fill="#f4c3a3"/><path d="M466 268l8-40" stroke="#f4c3a3" stroke-width="19" stroke-linecap="round"/></g>
+</svg>
+<div id="desk"></div>
+<svg id="kb" width="430" height="150"></svg>
+<div id="bubble"></div>
+<script>
+const $=id=>document.getElementById(id);
+let k='<rect width="430" height="140" rx="24" fill="#fff" stroke="#c9909b" stroke-width="4"/>';
+for(let r=0;r<3;r++)for(let c=0;c<9;c++)k+=`<rect x="${22+c*44}" y="${20+r*36}" width="36" height="28" rx="7" fill="#f3d9de"/>`;
+$('kb').innerHTML=k;
+const clamp=x=>Math.max(0,Math.min(1,x));
+const pop=(t,at)=>{const p=clamp((t-at)/.35);return p?1+Math.sin(p*Math.PI)*.12-(1-p)*.4:0};
+const vis=(t,at)=>`opacity:${clamp((t-at)/.15)};transform:scale(${pop(t,at)||.6})`;
+const card=(t,at,x,icon,label,ok)=>`<div class="card" style="left:${x}px;${vis(t,at)}"><b>${icon}</b>${label}${ok&&t>ok?`<div class="ok" style="${vis(t,ok)}">✓</div>`:''}</div>`;
+const S=[
+ [0,'Все пишут<i>«Claude монтирует»</i>','все пишут: <em>загрузи и готово</em>',t=>card(t,.2,60,'▶','видео')+card(t,.9,307,'✳','Claude')+card(t,1.8,554,'✨','рилс')],
+ [3.5,'Я взяла<i>готовый промт</i>','паузы <em>вырезал</em>, субтитры <em>добавил</em>',t=>card(t,3.6,60,'✂','паузы',4.4)+card(t,4.2,307,'💬','субтитры',5.4)+card(t,5.6,554,'?','выложить')],
+ [7.5,'Но захочу ли я<i>это выложить?</i>','это вообще <em>не мой стиль</em>',t=>`<div class="big" style="top:110px;font:italic 600 130px C;color:#7a1032">Выложить?</div><div class="btn" style="left:130px;background:#f3d9de">да</div><div class="btn" style="left:464px;background:#7a1032;color:#fff;${t>8.8?'transform:scale(1.15)':''}">нет</div>`],
+ [11,'А что не так?<i>Вкус</i>','ИИ не знает, <em>что вам нравится</em>',t=>['шрифт?','цвета?','вставки?','звук?'].map((w,i)=>`<div style="left:${[90,470,130,490][i]}px;top:${[80,120,310,340][i]}px;font:italic 600 100px C;color:${i%2?'#c24b73':'#7a1032'};${vis(t,11.2+i*.45)}">${w}</div>`).join('')],
+ [15,'Это называется<i>паспорт стиля</i>','заполняете <em>один раз</em>',t=>[['Шрифты','как в журнале'],['Цвета','бордо и роза'],['Вставки','карточки'],['Анимации','без перегруза'],['Звуки','мягкие']].map((r,i)=>`<div class="row" style="top:${50+i*88}px;opacity:${clamp((t-15.3-i*.55)/.25)}">${r[0]}<span>${r[1]} ✓</span></div>`).join('')],
+ [20,'Хотите такой файл?<i>Напишите «стиль»</i>','пришлю <em>паспорт стиля</em> 👇',t=>`<div class="big" style="top:70px;font-size:150px;${vis(t,20.1)}">📄</div><div style="left:70px;right:70px;top:320px;height:120px;border:5px solid #7a1032;border-radius:60px;padding-left:46px;font-size:54px;line-height:110px">${'СТИЛЬ'.slice(0,Math.max(0,Math.floor((t-20.8)*5)))}<span style="color:#c24b73">|</span><div style="right:14px;top:10px;width:90px;height:90px;border-radius:50%;background:#7a1032;color:#fff;text-align:center;line-height:88px">↑</div></div>`]
+];
+window.render=t=>{
+ let i=S.length-1;while(S[i][0]>t)i--;const [at,title,say,screen]=S[i],u=t-at;
+ $('title').innerHTML=title;$('title').style.opacity=clamp(.3+u/.25);$('title').style.transform=`translateY(${(1-clamp(u/.3))*30}px)`;
+ $('screen').innerHTML=screen(t);
+ $('bubble').innerHTML=say;$('bubble').style.transform=`scale(${pop(t,at+.1)||.01})`;
+ const talk=u>.15&&u<2.8, open=talk?Math.abs(Math.sin(t*13))*(.6+.4*Math.sin(t*5.3)):0, sad=i==2||i==3;
+ $('mouth').setAttribute('d',sad&&open<.15?'M225 275q25-20 50 0q-25-8-50 0z':`M218 260q32 ${8+open*8} 64 0q-4 ${12+open*30}-32 ${14+open*30}q-28-2-32-${14+open*30}z`);
+ $('eyes').setAttribute('transform',(t%3.1)>2.98?'translate(0 178) scale(1 .1)':'');
+ $('bl').setAttribute('transform',sad?'translate(0 -8) rotate(-7 205 160)':'');$('br').setAttribute('transform',sad?'translate(0 -8) rotate(7 295 160)':'');
+ $('head').setAttribute('transform',`rotate(${Math.sin(t*1.7)*2} 250 300)`);
+ $('arm').style.opacity=i==2||i==3?0:1;$('arm').setAttribute('transform',`rotate(${Math.sin(t*4)*4} 385 405)`);
+ $('me').style.transform=`translateY(${Math.sin(t*2.4)*5}px)`;
+};
+render(0);
+</script>
