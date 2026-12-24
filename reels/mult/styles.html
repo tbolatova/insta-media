@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8"><body><div id="stage"></div>
+<script>
+// Шрифты
+const CYR='U+0400-04FF',LAT='U+0000-03FF,U+2000-2BFF';
+const fonts=[['M','montserrat','800-normal',800,'normal'],['O','oswald','700-normal',700,'normal'],['P','playfair-display','800-normal',800,'normal'],['P','playfair-display','600-italic',600,'italic'],['H','caveat','700-normal',700,'normal']];
+const css=fonts.map(([f,n,v,w,s])=>[['cyrillic',CYR],['latin',LAT]].map(([sub,r])=>`@font-face{font-family:${f};font-weight:${w};font-style:${s};src:url(fonts/${n}-${sub}-${v}.woff2);unicode-range:${r}}`).join('')).join('');
+document.head.insertAdjacentHTML('beforeend',`<style>${css}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:M;font-weight:800}
+#stage,.full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute}.c{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+img{position:absolute;display:block}</style>`);
+
+// Начало каждой сцены в секундах и конец ролика. Под вашу озвучку меняются только эти числа.
+const T=[0,4,8,11,14.5,18,21.5,25,28.5,33,37,42];
+
+const cl=x=>Math.max(0,Math.min(1,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);return 1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2)};
+const at=(p,a,d=.08)=>back((p-a)/d);                       // появление с отскоком
+const show=(p,a,d=.08)=>`opacity:${cl((p-a)/(d*.4))};transform:scale(${.5+.5*at(p,a,d)})`;
+const slide=(p,a,dx=0,dy=80,d=.1)=>`opacity:${cl((p-a)/(d*.5))};transform:translate(${dx*(1-ease((p-a)/d))}px,${dy*(1-ease((p-a)/d))}px)`;
+// персонаж: центр x, низ y, высота h
+const who=(src,x,y,h,t,extra='')=>{const w=h*({show_hd:182/462,oops:464/1246,arms:353/503,head:389/402})[src];
+  return `<img src="char/${src}.png" style="left:${x-w/2}px;top:${y-h}px;height:${h}px;transform-origin:50% 100%;transform:translateY(${Math.sin(t*3)*6}px) rotate(${Math.sin(t*1.6)*.6}deg);${extra}">`};
+const big=(txt,y,size,color,style='',font='O')=>`<div class="c" style="top:${y}px;font:700 ${size}px/1.02 ${font};color:${color};text-transform:uppercase;${style}">${txt}</div>`;
+const sub=(txt,y,p,a,bg='#fff',color='#2a0a14')=>`<div class="c" style="top:${y}px;${slide(p,a,0,40)}"><span style="display:inline-block;background:${bg};color:${color};font:800 56px/1.2 M;padding:14px 34px;border-radius:22px;box-shadow:0 12px 30px #0003">${txt}</span></div>`;
+const bg=(c,inner='')=>`<div class="full" style="background:${c}">${inner}</div>`;
+const rays=(c,t)=>`<div class="a" style="left:-700px;top:-200px;width:2480px;height:2480px;border-radius:50%;background:repeating-conic-gradient(${c} 0 7deg,transparent 7deg 18deg);transform:rotate(${t*7}deg)"></div>`;
+const spark=(n,t,ch,color,seed=1)=>Array.from({length:n},(_,i)=>{const r=k=>((Math.sin((i+1)*k*seed)*43758.5)%1+1)%1;
+  return `<div class="a" style="left:${r(12.9)*1020}px;top:${200+r(78.2)*1450+Math.sin(t*2+i)*18}px;font-size:${30+r(37.7)*60}px;color:${color};opacity:${.5+.5*Math.sin(t*4+i)}">${ch[i%ch.length]}</div>`}).join('');
+const grid='#fbf5f2 linear-gradient(#eadcd8 2px,transparent 2px) 0 0/60px 60px';
+
+const S=[
+// 1. хук: крупные слова за головой
+(p,t)=>{const step=p<.34?0:p<.67?1:2;
+  const wall=step?`<div class="a" style="left:-20px;top:${-p*500+300}px;width:1120px;font:800 30px/44px M;color:#7a103240">${'Ты мой монтажёр. Вырежи паузы, добавь субтитры, сделай красиво и динамично. '.repeat(40)}</div>`:'';
+  const words=[['все пишут','МОНТАЖ','сделает Claude'],['я взяла их','ПРОМТ',''],['и вот что','ВЫШЛО','']][step], q=p-step*.33;
+  return bg('linear-gradient(#f6e3e0,#e9c4c8)',wall+big(words[0],270,100,'#7a1032',slide(q,0,-200,0))+big(words[1],370,step==0?290:285,'#8c0f35',show(q,.01))+big(words[2],step==0?715:0,80,'#7a1032',slide(q,.08))+who('arms',540,1940,1180,t))},
+// 2. цепочка значков и вопрос
+(p,t)=>{const ic=[['▶','видео'],['✳','Claude'],['✂','паузы'],['≡','субтитры'],['?','выложить']];
+  const chain=ic.map((c,i)=>`<div class="a" style="left:${70+i*200}px;top:280px;width:140px;text-align:center;${show(p,.02+i*.13)}"><div style="height:140px;border-radius:34px;background:${i%4?'#c9486f':'#fff'};color:${i%4?'#fff':'#c9486f'};font:800 72px/138px M;box-shadow:0 14px 28px #0002">${c[0]}</div><div style="font:800 30px/60px M;color:#3d0a1c">${c[1]}</div></div>${i<4?`<div class="a" style="left:${214+i*200}px;top:346px;width:${52*cl((p-.1-i*.13)/.08)}px;border-top:8px dotted #c9486f"></div>`:''}`).join('');
+  if(p>.36&&p<.5)return bg('#b8456a',rays('#ffffff22',t)+`<div class="a" style="left:220px;top:500px;width:640px;height:760px;border-radius:120px;overflow:hidden;background:${grid};${show(p,.36)}">${who('show_hd',320,900,880,t)}</div>`+sub('добавил <span style="color:#c9486f">субтитры</span>',1340,p,.37));
+  return bg(grid,chain+who('show_hd',540,1720,1140,t)+(p<.36?sub('паузы <span style="color:#c9486f">вырезал ✓</span>',1420,p,.05):sub('захочу ли я это <span style="color:#ffc2d4">выложить?</span>',1420,p,.55,'#7a1032','#fff'))+
+   (p>.68?`<div class="a" style="left:640px;top:600px;width:360px;padding:30px;border-radius:34px;background:#fff;box-shadow:0 20px 50px #0004;text-align:center;font:800 44px M;color:#3d0a1c;${show(p,.68)}">Выложить?<div style="display:flex;gap:16px;margin-top:22px"><span style="flex:1;background:#eee;border-radius:40px;padding:14px">да</span><span style="flex:1;background:#7a1032;color:#fff;border-radius:40px;padding:14px;transform:scale(${p>.85?1.15:1})">нет</span></div></div>`:''))},
+// 3. ИИ не знает мой вкус
+(p,t)=>bg('#14060b',`<div class="full" style="background:radial-gradient(circle at 50% 45%,#7a103288,transparent 60%)"></div>`+big('ИИ',260,380,'#ff3d5e',show(p,0))+who('oops',540,1800,1180,t,`transform:scale(${1+p*.12});`)+big('не знает',1240,200,'#fff',slide(p,.25,-600,0)+';text-shadow:0 10px 40px #000')+big('мой вкус',1440,220,'#ff3d5e',slide(p,.45,600,0)+';text-shadow:0 10px 40px #000')),
+// 4. по-девчачьи
+(p,t)=>{const pol=(x,y,r,src,cap,a)=>`<div class="a" style="left:${x}px;top:${y}px;width:300px;height:380px;background:#fff;box-shadow:0 18px 40px #b0306040;${slide(p,a,0,200)} rotate(${r}deg)"><div class="a" style="left:18px;top:18px;width:264px;height:280px;background:#ffd9e6;overflow:hidden">${who(src,132,src=='head'?270:470,src=='head'?250:460,t)}</div><div class="a" style="bottom:8px;width:300px;text-align:center;font:700 52px H;color:#c2185b">${cap}</div></div>`;
+  return bg('linear-gradient(160deg,#ffd6e8,#ffeef5 45%,#e9d5ff)',spark(26,t,['✦','♥','✿','✧','🎀'],'#ff5c9a')+
+   `<div class="c" style="top:250px;font:700 120px H;color:#c2185b;${show(p,0)}">хочешь нежно,</div><div class="c" style="top:370px;font:700 180px H;color:#ff4f93;text-shadow:6px 6px 0 #fff;${show(p,.12)}">по-девчачьи?</div>`+who('show_hd',540,1760,1100,t,'filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 14px #fff) drop-shadow(0 0 14px #fff);')+pol(40,720,-9,'head','это я ♡',.3)+pol(740,860,8,'arms','вайб ✨',.45))},
+// 5. кино
+(p,t)=>bg('#060304',`<div class="full" style="background:conic-gradient(from 160deg at 50% -5%,transparent,#ffd9a044 20deg,transparent 40deg)"></div>`+
+   `<div class="c" style="top:250px;font:800 36px M;letter-spacing:14px;color:#d9b48a;${slide(p,0,0,-40)}">ИЛИ КАК В</div>`+big('КИНО',340,400,'#d5102f',`transform:scale(${1.25-.25*ease(p/.2)});letter-spacing:6px`)+who('show_hd',540,1590,1000,t,'filter:sepia(.25) contrast(1.15) brightness(.95) drop-shadow(0 20px 40px #000);')+
+   `<div class="full" style="background:linear-gradient(transparent 62%,#060304 80%)"></div><div class="c" style="top:1460px;font:700 90px O;color:#fff;letter-spacing:8px;${slide(p,.3)}">ИИ-МОНТАЖ</div><div class="c" style="top:1590px;font:800 30px/48px M;color:#b9a08a;letter-spacing:5px;${slide(p,.45)}">В ГЛАВНОЙ РОЛИ — Я<br>СЦЕНАРИЙ: МОЙ ВКУС</div><div class="a" style="top:0;width:1080px;height:${180*ease(p/.15)}px;background:#000"></div><div class="a" style="bottom:0;width:1080px;height:${180*ease(p/.15)}px;background:#000"></div>`+spark(60,Math.floor(t*12),['·'],'#fff',Math.floor(t*12)%7+2)),
+// 6. стиль Claude
+(p,t)=>{const q='сделай монтаж в стиле Claude';
+  return bg('#f4efe6',`<div class="a" style="left:-200px;top:-260px;font:400 900px/1 M;color:#d97757;opacity:.18;transform:rotate(${t*14}deg)">✳</div><div class="c" style="top:270px;font:600 italic 92px P;color:#2b2420;${slide(p,0)}">или в стиле</div><div class="c" style="top:390px;font:800 230px P;color:#c4623f;${show(p,.1)}">Claude?</div>`+
+   who('show_hd',300,1560,900,t)+`<div class="a" style="left:520px;top:760px;width:480px;${show(p,.3)}">${['<span style="color:#c4623f">✳</span> думаю над монтажом…','✓ паузы вырезаны','✓ субтитры с засечками','✓ тёплая палитра'].map((x,i)=>`<div style="margin-bottom:22px;background:#fffdf9;border:3px solid #e5d8c8;border-radius:28px;padding:26px 30px;font:600 italic 40px P;color:#2b2420;${slide(p,.35+i*.13,120,0)}">${x}</div>`).join('')}</div>`+
+   `<div class="a" style="left:70px;top:1590px;width:940px;height:140px;border-radius:44px;background:#fff;border:3px solid #e5d8c8;font:600 italic 46px/134px P;color:#2b2420;padding-left:44px;box-shadow:0 20px 40px #0000001a">${q.slice(0,Math.floor(cl(p/.6)*q.length))}<span style="color:#c4623f">|</span><div class="a" style="right:22px;top:22px;width:92px;height:92px;border-radius:26px;background:#d97757;color:#fff;text-align:center;font:800 56px/90px M">↑</div></div>`)},
+// 7. обложка журнала
+(p,t)=>bg('linear-gradient(#cfd9e4,#eef0f2 60%,#d9d2cc)',
+   `<div class="c" style="top:215px;font:800 34px M;letter-spacing:16px;color:#fff;${slide(p,0)}">ИЛИ КАК ОБЛОЖКА</div><div class="c" style="top:250px;font:800 320px P;letter-spacing:-8px;color:#fff;${show(p,.05,.12)}">СТИЛЬ</div>`+who('arms',540,1930,1330,t,`transform:scale(${1.06-.06*ease(p/.4)});`)+
+   [['60px','1300px','Женщина,<br>которая доверяла<br>промтам',.25,'600 italic 58px/70px P'],['60px','1620px','№ 1 · ИИ-МОНТАЖ',.4,'800 34px M'],['700px','1420px','ВНУТРИ:<br>паузы<br>субтитры<br>звук<br>вкус',.5,'800 40px/58px M']].map(a=>`<div class="a" style="left:${a[0]};top:${a[1]};font:${a[4]};color:#fff;text-shadow:0 3px 18px #000a;${slide(p,a[3])}">${a[2]}</div>`).join('')+
+   (p<.06?`<div class="full" style="background:#fff;opacity:${1-p/.06}"></div>`:'')),
+// 8. кружок / пополам / без фона
+(p,t)=>{const city=`<div class="full" style="background:linear-gradient(#0b0f2a,#3a1d52 55%,#c2496b)">${spark(40,t,['✦','·'],'#ffe9c2',3)}${Array.from({length:12},(_,i)=>`<div class="a" style="left:${i*92}px;bottom:0;width:80px;height:${260+((i*137)%340)}px;background:repeating-linear-gradient(#0d0a1c 0 34px,#ffcf7a55 34px 46px)"></div>`).join('')}</div>`;
+  const step=p<.33?0:p<.66?1:2, q=p-step*.33, label=['я в кружочке','или пополам','или без фона?'][step];
+  const body=step==0?city+`<div class="a" style="left:190px;top:560px;width:700px;height:700px;border-radius:50%;border:14px solid #fff;overflow:hidden;background:${grid};${show(q,0)}">${who('arms',336,720,680,t)}</div>`
+   :step==1?`<div class="a" style="width:1080px;height:960px;overflow:hidden;background:${grid};${slide(q,0,0,-500)}">${who('arms',540,975,800,t)}</div><div class="a" style="top:960px;width:1080px;height:960px;overflow:hidden;${slide(q,0,0,500)}"><div class="a" style="top:-960px">${city}</div></div>`
+   :city+who('show_hd',540,1760,1150,t,'filter:drop-shadow(0 0 30px #ff7aa8aa);');
+  return bg('#000',body+sub(label,step==1?900:300,q,.03))},
+// 9. паспорт стиля
+(p,t)=>{const open=ease((p-.34)/.14);
+  const cover=`<div class="a" style="left:240px;top:480px;width:600px;height:860px;border-radius:24px 44px 44px 24px;background:linear-gradient(100deg,#4d0a1f,#7a1032 12%,#6a0d2b);box-shadow:0 50px 90px #000a;color:#e8c78e;text-align:center;transform-origin:0 50%;transform:perspective(2000px) rotate(${-4+Math.sin(t*2)*1.5}deg) rotateY(${-90*open}deg) scale(${.6+.4*at(p,0,.12)})"><div style="margin-top:80px;font:800 34px M;letter-spacing:8px">МОЙ ИИ-МОНТАЖЁР</div><div style="margin:90px auto 0;width:280px;height:280px;border:6px solid #e8c78e;border-radius:50%;overflow:hidden;position:relative">${who('head',134,262,250,0)}</div><div style="margin-top:100px;font:800 96px/108px P">ПАСПОРТ<br>СТИЛЯ</div></div>`;
+  const rows=[['Шрифты','с засечками'],['Цвета','бордо, роза'],['Вставки','карточки'],['Анимации','в меру'],['Звуки','мягкие']];
+  const page=`<div class="a" style="left:120px;top:440px;width:840px;height:980px;border-radius:30px;background:#f8efdc;box-shadow:0 50px 90px #000a;transform:rotate(1.5deg)"><div style="text-align:center;margin-top:50px;font:800 70px P;color:#7a1032">ПАСПОРТ СТИЛЯ</div>${rows.map((r,i)=>`<div class="a" style="left:60px;top:${210+i*140}px;width:720px;height:110px;border-bottom:3px dashed #c9ac80;font:700 76px H;color:#3d0a1c;${slide(p,.46+i*.09,-60,0)}">${r[0]}<span class="a" style="right:0;color:#c2185b">${r[1]} ✓</span></div>`).join('')}<div class="a" style="right:50px;bottom:40px;width:210px;height:210px;border:9px solid #c2185b;border-radius:50%;color:#c2185b;text-align:center;font:800 40px/190px M;${show(p,.9)} rotate(-16deg)">МОЙ</div></div>`;
+  return bg('radial-gradient(circle at 50% 40%,#5a3540,#160a0e)',big('всё это называется',270,88,'#fff',slide(p,0))+(open>.6?page:'')+(open<1?cover:'')+sub('паспорт стиля',1520,p,.1,'#e8c78e'))},
+// 10. меловая доска
+(p,t)=>{const cells=Array.from({length:9},(_,i)=>`<div class="a" style="left:${(i%3)*100}px;top:${Math.floor(i/3)*100}px;width:90px;height:90px;border:5px solid #f4efe6;border-radius:12px;overflow:hidden;${show(p,.1+i*.025)}">${who('head',40,86,72,0,'filter:grayscale(1) brightness(1.4);opacity:.85;')}</div>`).join('');
+  return bg('#2a1c18',`<div class="a" style="left:60px;top:260px;width:960px;height:1400px;background:radial-gradient(circle at 50% 35%,#3a3d3b,#1d201f);border:26px solid #b98a55;border-radius:18px;box-shadow:0 40px 80px #000b"></div>
+   <div class="c" style="top:340px;font:700 140px H;color:#fff;${show(p,0)}">как это работает</div><div class="c" style="top:560px;font:700 80px/110px H;color:#ffb3cc;${slide(p,.05)}">1. один раз заполняешь паспорт</div>
+   <div class="a" style="left:160px;top:850px;width:300px;height:300px">${cells}</div><div class="c" style="top:1180px;left:-230px;font:700 66px H;color:#f4efe6;${slide(p,.3)}">сырое видео</div>
+   <div class="a" style="left:500px;top:920px;font:700 150px H;color:#fff;${slide(p,.45,-120,0)}">→</div>
+   <div class="a" style="left:650px;top:820px;width:270px;height:400px;border:8px solid #ffb3cc;border-radius:34px;${show(p,.6)}"><div style="text-align:center;font:400 190px/380px M;color:#ffb3cc">▶</div></div><div class="c" style="top:1240px;left:245px;font:700 66px H;color:#ffb3cc;${slide(p,.68)}">готовый рилс ✨</div>
+   <div class="c" style="top:1430px;font:700 90px H;color:#fff;${slide(p,.75)}">2. дальше всё делает ИИ</div>`)},
+// 11. призыв
+(p,t)=>{const n=Math.max(0,Math.floor((p-.35)*22));
+  return bg('linear-gradient(#f8e6e8,#e9bcc6)',rays('#ffffff55',t)+
+   `<div class="a" style="left:120px;top:260px;width:840px;height:430px;border-radius:50px;background:#fff;box-shadow:0 30px 60px #7a103233;text-align:center;${show(p,0)}"><div style="margin-top:50px;font:800 italic 40px M;color:#c9486f">PDF</div><div style="font:800 110px/130px P;color:#7a1032">Паспорт<br>стиля</div></div>`+who('show_hd',540,1500,800,t)+
+   sub('напиши слово в комментариях',1330,p,.15,'#7a1032','#fff')+`<div class="a" style="left:110px;top:1490px;width:860px;height:170px;border-radius:90px;background:#fff;border:7px solid #7a1032;font:800 90px/156px M;color:#3d0a1c;padding-left:70px;${show(p,.2)}">${'СТИЛЬ'.slice(0,n)}<span style="color:#c9486f">|</span><div class="a" style="right:18px;top:16px;width:124px;height:124px;border-radius:50%;background:#7a1032;color:#fff;text-align:center;font:800 70px/120px M">↑</div></div>`)}
+];
+
+window.render=t=>{
+  let i=0;while(i<S.length-1&&t>=T[i+1])i++;
+  const p=(t-T[i])/(T[i+1]-T[i]), k=cl((t-T[i])/.22);       // переход: наезд и вспышка
+  document.getElementById('stage').innerHTML=`<div class="full" style="transform:scale(${1.14-.14*ease(k)+p*.02})">${S[i](p,t)}</div>`+(i&&k<1?`<div class="full" style="background:#fff;opacity:${.7*(1-k)}"></div>`:'');
+};
+</script>
